@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orama Widget - Local Test</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          sans-serif;
+        margin: 0;
+        padding: 20px;
+        background: #111;
+        color: white;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 40px;
+        color: #fff;
+      }
+
+      .demo-section {
+        margin: 40px 0;
+        padding: 20px;
+        border: 1px solid #333;
+        border-radius: 8px;
+        background: #1a1a1a;
+      }
+
+      .demo-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #fff;
+      }
+
+      .demo-description {
+        margin-bottom: 20px;
+        color: #999;
+        font-size: 14px;
+      }
+
+      .widget-container {
+        margin: 20px 0;
+        min-height: 60px;
+      }
+
+      .code-block {
+        background: #000;
+        border: 1px solid #333;
+        border-radius: 6px;
+        padding: 15px;
+        margin: 10px 0;
+        overflow-x: auto;
+      }
+
+      .code-block code {
+        color: #e6e6e6;
+        font-family: "Monaco", "Consolas", monospace;
+        font-size: 13px;
+      }
+
+      .top-right-container {
+        position: relative;
+        height: 200px;
+        border: 1px dashed #444;
+        border-radius: 8px;
+        background: #0a0a0a;
+      }
+
+      .instructions {
+        background: #1e3a8a;
+        border: 1px solid #3b82f6;
+        border-radius: 6px;
+        padding: 15px;
+        margin: 20px 0;
+      }
+
+      .instructions h3 {
+        margin: 0 0 10px 0;
+        color: #93c5fd;
+      }
+
+      .instructions p {
+        margin: 5px 0;
+        color: #dbeafe;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🔍 Orama Widget - Local Testing</h1>
+
+      <div class="instructions">
+        <h3>📋 Test Instructions</h3>
+        <p>
+          • This page loads your widget from
+          <code>./dist/orama-widget.umd.js</code>
+        </p>
+        <p>• Try different positions and configurations below</p>
+        <p>• Open browser dev tools to see any console errors</p>
+        <p>• Check network tab to verify widget loading correctly</p>
+      </div>
+
+      <div class="demo-section">
+        <div class="demo-title">Default Position Widget</div>
+        <div class="demo-description">
+          Standard widget with default positioning and placeholder text.
+        </div>
+        <div class="widget-container" id="widget-default"></div>
+        <div class="code-block">
+          <code>
+            OramaWidget.render(document.getElementById('widget-default'), {
+            projectId: '8cd95abc-5a6a-4733-bf39-b688b3ab762a', apiKey:
+            'c1__IAtTSk9gzkAMnQVLfmW1e-_mNTdiU8J5V2UGeu6Z9AJSlVrVEpyTHC1Fe0',
+            placeholder: 'Search our documentation...', readUrl:
+            'https://collections.orama.com' });
+          </code>
+        </div>
+      </div>
+
+      <div class="demo-section">
+        <div class="demo-title">Top-Right Positioned Widget</div>
+        <div class="demo-description">
+          Widget positioned in the top-right corner of its container.
+        </div>
+        <div class="top-right-container">
+          <div class="widget-container" id="widget-top-right"></div>
+        </div>
+        <div class="code-block">
+          <code>
+            OramaWidget.render(document.getElementById('widget-top-right'), {
+            projectId: '8cd95abc-5a6a-4733-bf39-b688b3ab762a', apiKey:
+            'c1__IAtTSk9gzkAMnQVLfmW1e-_mNTdiU8J5V2UGeu6Z9AJSlVrVEpyTHC1Fe0',
+            position: 'top-right', placeholder: 'Ask anything...', className:
+            'custom-widget-class' });
+          </code>
+        </div>
+      </div>
+
+      <div class="demo-section">
+        <div class="demo-title">Custom Configuration</div>
+        <div class="demo-description">
+          Widget with custom project settings (replace with your actual project
+          details).
+        </div>
+        <div class="widget-container" id="widget-custom"></div>
+        <div class="code-block">
+          <code>
+            // Replace these with your actual Orama project credentials
+            OramaWidget.render(document.getElementById('widget-custom'), {
+            projectId: 'your-project-id', apiKey: 'your-api-key', readUrl:
+            'your-read-url', // optional placeholder: 'What would you like to
+            know?', className: 'my-custom-widget' });
+          </code>
+        </div>
+      </div>
+    </div>
+
+    <!-- Load the widget locally for now -->
+    <script src="./dist/orama-widget.umd.js"></script>
+
+    <!-- Initialize widgets after script loads -->
+    <script>
+      // Wait for the widget to be available
+      if (typeof OramaWidget !== "undefined") {
+        // Default widget
+        OramaWidget.render(document.getElementById("widget-default"), {
+          projectId: "8cd95abc-5a6a-4733-bf39-b688b3ab762a",
+          apiKey:
+            "c1__IAtTSk9gzkAMnQVLfmW1e-_mNTdiU8J5V2UGeu6Z9AJSlVrVEpyTHC1Fe0",
+          placeholder: "Search our documentation...",
+          readUrl: "https://collections.orama.com",
+        });
+
+        // Top-right positioned widget
+        OramaWidget.render(document.getElementById("widget-top-right"), {
+          projectId: "8cd95abc-5a6a-4733-bf39-b688b3ab762a",
+          apiKey:
+            "c1__IAtTSk9gzkAMnQVLfmW1e-_mNTdiU8J5V2UGeu6Z9AJSlVrVEpyTHC1Fe0",
+          position: "top-right",
+          placeholder: "Ask anything...",
+          className: "custom-widget-class",
+        });
+
+        // Custom widget (you can modify these credentials)
+        OramaWidget.render(document.getElementById("widget-custom"), {
+          projectId: "8cd95abc-5a6a-4733-bf39-b688b3ab762a",
+          apiKey:
+            "c1__IAtTSk9gzkAMnQVLfmW1e-_mNTdiU8J5V2UGeu6Z9AJSlVrVEpyTHC1Fe0",
+          placeholder: "What would you like to know?",
+          className: "my-custom-widget",
+        });
+
+        console.log("✅ Orama Widget loaded and initialized successfully!");
+      } else {
+        console.error(
+          "❌ OramaWidget not found. Check if the script loaded correctly."
+        );
+      }
+    </script>
+  </body>
+</html>

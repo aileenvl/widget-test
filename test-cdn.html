@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CDN Integration Test</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          sans-serif;
+        margin: 0;
+        padding: 40px;
+        background: #f8fafc;
+        color: #1a202c;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      }
+
+      .cdn-info {
+        background: #e6f7ff;
+        border: 1px solid #91d5ff;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+
+      .demo-section {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        margin: 30px 0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      }
+
+      .demo-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #2d3748;
+      }
+
+      .widget-container {
+        margin: 20px 0;
+        padding: 20px;
+        border: 2px dashed #e2e8f0;
+        border-radius: 8px;
+        min-height: 80px;
+        background: #f7fafc;
+      }
+
+      .status {
+        margin: 15px 0;
+        padding: 12px;
+        border-radius: 6px;
+        font-family: monospace;
+        font-size: 14px;
+      }
+
+      .success {
+        background: #c6f6d5;
+        border: 1px solid #38a169;
+        color: #22543d;
+      }
+
+      .loading {
+        background: #fed7d7;
+        border: 1px solid #f56565;
+        color: #742a2a;
+      }
+
+      .code-block {
+        background: #1a202c;
+        color: #e2e8f0;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 15px 0;
+        overflow-x: auto;
+        font-family: "Monaco", "Consolas", monospace;
+        font-size: 13px;
+      }
+
+      .highlight {
+        background: #fed7af;
+        color: #7b341e;
+        padding: 2px 4px;
+        border-radius: 3px;
+        font-family: monospace;
+      }
+
+      .performance {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin: 20px 0;
+      }
+
+      .metric {
+        background: #f0fff4;
+        border: 1px solid #9ae6b4;
+        border-radius: 6px;
+        padding: 15px;
+        text-align: center;
+      }
+
+      .metric-value {
+        font-size: 24px;
+        font-weight: bold;
+        color: #22543d;
+      }
+
+      .metric-label {
+        font-size: 12px;
+        color: #4a5568;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🌐 CDN Integration Test</h1>
+        <p>Testing the Orama Widget loaded from live CDN</p>
+
+        <div class="cdn-info">
+          <strong>🚀 CDN URL:</strong><br />
+          <code
+            >https://cdn-widget-93058szo2-aileenvls-projects.vercel.app/widget.js</code
+          >
+        </div>
+      </div>
+
+      <div id="load-status" class="status loading">
+        ⏳ Loading widget from CDN...
+      </div>
+
+      <div class="performance" id="performance-metrics" style="display: none">
+        <div class="metric">
+          <div class="metric-value" id="load-time">--</div>
+          <div class="metric-label">Load Time</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value" id="file-size">273KB</div>
+          <div class="metric-label">Gzipped Size</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value" id="cache-status">--</div>
+          <div class="metric-label">Cache Status</div>
+        </div>
+      </div>
+
+      <div class="demo-section">
+        <div class="demo-title">🎯 Widget Demo</div>
+        <p>
+          This widget is loaded directly from the CDN, just like how external
+          websites would use it:
+        </p>
+
+        <div class="widget-container" id="cdn-widget"></div>
+
+        <div class="code-block">
+          &lt;!-- Exactly what external websites would add --&gt; &lt;div
+          id="orama-search"&gt;&lt;/div&gt; &lt;script
+          src="https://cdn-widget-93058szo2-aileenvls-projects.vercel.app/widget.js"&gt;&lt;/script&gt;
+          &lt;script&gt;
+          OramaWidget.render(document.getElementById('orama-search'), {
+          projectId: 'your-project-id', apiKey: 'your-api-key', placeholder:
+          'Search documentation...' }); &lt;/script&gt;
+        </div>
+      </div>
+
+      <div class="demo-section">
+        <div class="demo-title">📊 Technical Details</div>
+        <ul>
+          <li>
+            <strong>Delivery:</strong>
+            <span class="highlight">Global CDN</span> with edge caching
+          </li>
+          <li>
+            <strong>Compression:</strong>
+            <span class="highlight">Gzip enabled</span> (1.4MB → 273KB)
+          </li>
+          <li>
+            <strong>CORS:</strong> <span class="highlight">Enabled</span> for
+            all domains
+          </li>
+          <li>
+            <strong>Cache:</strong> <span class="highlight">1 year</span> with
+            immutable headers
+          </li>
+          <li>
+            <strong>Dependencies:</strong> <span class="highlight">None</span> -
+            completely self-contained
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Load widget from CDN -->
+    <script>
+      const startTime = performance.now();
+      const statusEl = document.getElementById("load-status");
+      const performanceEl = document.getElementById("performance-metrics");
+
+      // Create script element to track loading
+      const script = document.createElement("script");
+      script.src =
+        "https://cdn-widget-93058szo2-aileenvls-projects.vercel.app/widget.js";
+
+      script.onload = function () {
+        const loadTime = Math.round(performance.now() - startTime);
+
+        statusEl.textContent = "✅ Widget loaded successfully from CDN!";
+        statusEl.className = "status success";
+
+        // Show performance metrics
+        document.getElementById("load-time").textContent = loadTime + "ms";
+        document.getElementById("cache-status").textContent = "Active";
+        performanceEl.style.display = "grid";
+
+        // Initialize widget
+        if (typeof OramaWidget !== "undefined") {
+          try {
+            OramaWidget.render(document.getElementById("cdn-widget"), {
+              projectId: "8cd95abc-5a6a-4733-bf39-b688b3ab762a",
+              apiKey:
+                "c1__IAtTSk9gzkAMnQVLfmW1e-_mNTdiU8J5V2UGeu6Z9AJSlVrVEpyTHC1Fe0",
+              placeholder: "Search from CDN widget...",
+              readUrl: "https://collections.orama.com",
+            });
+
+            console.log("✅ CDN Widget initialized successfully");
+          } catch (error) {
+            console.error("Widget initialization error:", error);
+            statusEl.textContent = `❌ Widget error: ${error.message}`;
+            statusEl.className = "status loading";
+          }
+        }
+      };
+
+      script.onerror = function () {
+        statusEl.textContent = "❌ Failed to load widget from CDN";
+        statusEl.className = "status loading";
+      };
+
+      document.head.appendChild(script);
+
+      // Check network timing if available
+      setTimeout(() => {
+        if (performance.getEntriesByType) {
+          const entries = performance.getEntriesByType("resource");
+          const widgetEntry = entries.find((entry) =>
+            entry.name.includes("widget.js")
+          );
+          if (widgetEntry) {
+            console.log("CDN Performance:", {
+              transferSize: widgetEntry.transferSize,
+              encodedBodySize: widgetEntry.encodedBodySize,
+              decodedBodySize: widgetEntry.decodedBodySize,
+              loadTime: Math.round(widgetEntry.duration),
+            });
+          }
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>

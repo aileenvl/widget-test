@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minimal Widget Test</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        background: #111;
+        color: white;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .widget-container {
+        margin: 20px 0;
+        padding: 20px;
+        border: 1px solid #333;
+        border-radius: 8px;
+        background: #1a1a1a;
+      }
+
+      .status {
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 4px;
+        font-family: monospace;
+      }
+
+      .success {
+        background: #064e3b;
+        border: 1px solid #059669;
+        color: #10b981;
+      }
+
+      .error {
+        background: #7f1d1d;
+        border: 1px solid #dc2626;
+        color: #f87171;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🔧 Minimal Widget Test</h1>
+
+      <div id="status" class="status">⏳ Loading widget...</div>
+
+      <div class="widget-container">
+        <h3>Test Widget</h3>
+        <div id="test-widget"></div>
+      </div>
+    </div>
+
+    <!-- Load the widget locally for now -->
+    <script src="./dist/orama-widget.umd.js"></script>
+
+    <script>
+      const statusEl = document.getElementById("status");
+
+      // Check if widget loaded
+      setTimeout(() => {
+        if (
+          typeof OramaWidget !== "undefined" &&
+          typeof OramaWidget.render === "function"
+        ) {
+          statusEl.textContent = "✅ Widget loaded successfully!";
+          statusEl.className = "status success";
+
+          // Try to render the widget
+          try {
+            OramaWidget.render(document.getElementById("test-widget"), {
+              projectId: "8cd95abc-5a6a-4733-bf39-b688b3ab762a",
+              apiKey:
+                "c1__IAtTSk9gzkAMnQVLfmW1e-_mNTdiU8J5V2UGeu6Z9AJSlVrVEpyTHC1Fe0",
+              placeholder: "Test search...",
+              readUrl: "https://collections.orama.com",
+            });
+
+            console.log("✅ Widget rendered successfully");
+          } catch (error) {
+            statusEl.textContent = `❌ Render error: ${error.message}`;
+            statusEl.className = "status error";
+            console.error("Widget render error:", error);
+          }
+        } else {
+          statusEl.textContent =
+            "❌ Widget failed to load or OramaWidget.render not found";
+          statusEl.className = "status error";
+          console.error(
+            "OramaWidget object:",
+            typeof OramaWidget !== "undefined" ? OramaWidget : "undefined"
+          );
+        }
+      }, 100);
+
+      // Log any errors
+      window.addEventListener("error", (e) => {
+        console.error("Global error:", e.error);
+        statusEl.textContent = `❌ Error: ${e.error.message}`;
+        statusEl.className = "status error";
+      });
+    </script>
+  </body>
+</html>

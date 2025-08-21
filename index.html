@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orama Widget CDN</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          sans-serif;
+        margin: 0;
+        padding: 40px 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .logo {
+        font-size: 3em;
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        font-size: 2.5em;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      .subtitle {
+        font-size: 1.2em;
+        margin-bottom: 40px;
+        opacity: 0.9;
+      }
+
+      .code-section {
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 12px;
+        padding: 30px;
+        margin: 30px 0;
+        text-align: left;
+      }
+
+      .code-section h3 {
+        margin-top: 0;
+        color: #fff;
+        text-align: center;
+      }
+
+      pre {
+        background: #1a1a1a;
+        padding: 20px;
+        border-radius: 8px;
+        overflow-x: auto;
+        border: 1px solid #333;
+      }
+
+      code {
+        color: #e6e6e6;
+        font-family: "Monaco", "Consolas", monospace;
+        font-size: 14px;
+      }
+
+      .highlight {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: monospace;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 40px 0;
+      }
+
+      .feature {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      .btn {
+        display: inline-block;
+        background: #fff;
+        color: #667eea;
+        padding: 12px 24px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        margin: 10px;
+        transition: transform 0.2s;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .widget-demo {
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 12px;
+        padding: 30px;
+        margin: 40px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="logo">🔍</div>
+      <h1>Orama Widget CDN</h1>
+      <p class="subtitle">
+        Self-contained AI-powered search widget ready for any website
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <h3>🚀 Fast CDN</h3>
+          <p>Global edge delivery with aggressive caching</p>
+        </div>
+        <div class="feature">
+          <h3>📦 Self-Contained</h3>
+          <p>No external dependencies required</p>
+        </div>
+        <div class="feature">
+          <h3>🔧 Easy Integration</h3>
+          <p>Just one script tag to get started</p>
+        </div>
+      </div>
+
+      <div class="code-section">
+        <h3>💻 Quick Integration</h3>
+        <pre><code>&lt;!-- Add to your website --&gt;
+&lt;div id="orama-search"&gt;&lt;/div&gt;
+
+&lt;script src="<span id="cdn-url">https://your-deployment.vercel.app/dist/orama-widget.umd.js</span>"&gt;&lt;/script&gt;
+&lt;script&gt;
+  OramaWidget.render(document.getElementById('orama-search'), {
+    projectId: 'your-project-id',
+    apiKey: 'your-api-key',
+    placeholder: 'Search...'
+  });
+&lt;/script&gt;</code></pre>
+      </div>
+
+      <div class="code-section">
+        <h3>⚡ Short URL</h3>
+        <p>Use the convenient short URL for cleaner code:</p>
+        <pre><code>&lt;script src="<span id="short-url">https://your-deployment.vercel.app/widget.js</span>"&gt;&lt;/script&gt;</code></pre>
+      </div>
+
+      <div class="widget-demo">
+        <h3>🎯 Live Demo</h3>
+        <p>Here's the widget in action:</p>
+        <div id="demo-widget" style="margin: 20px 0"></div>
+      </div>
+
+      <div style="margin-top: 40px">
+        <a href="/test-local.html" class="btn">📋 Full Test Page</a>
+        <a href="/test-minimal.html" class="btn">🔧 Minimal Test</a>
+        <a href="/dist/orama-widget.umd.js" class="btn">📥 Download Widget</a>
+      </div>
+
+      <div style="margin-top: 40px; opacity: 0.8">
+        <p>Widget Size: <span class="highlight">1.4MB</span> (273KB gzipped)</p>
+        <p>
+          Powered by <strong>Orama</strong> • Built with
+          <strong>React</strong> & <strong>Vite</strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- Load and demo the widget -->
+    <script src="/dist/orama-widget.umd.js"></script>
+    <script>
+      // Update URLs dynamically
+      const currentDomain = window.location.origin;
+      document.getElementById("cdn-url").textContent =
+        currentDomain + "/dist/orama-widget.umd.js";
+      document.getElementById("short-url").textContent =
+        currentDomain + "/widget.js";
+
+      // Demo widget
+      if (typeof OramaWidget !== "undefined") {
+        OramaWidget.render(document.getElementById("demo-widget"), {
+          projectId: "8cd95abc-5a6a-4733-bf39-b688b3ab762a",
+          apiKey:
+            "c1__IAtTSk9gzkAMnQVLfmW1e-_mNTdiU8J5V2UGeu6Z9AJSlVrVEpyTHC1Fe0",
+          placeholder: "Try searching here...",
+          readUrl: "https://collections.orama.com",
+        });
+      }
+    </script>
+  </body>
+</html>
