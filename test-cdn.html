@@ -216,8 +216,7 @@
 
       // Create script element to track loading
       const script = document.createElement("script");
-      script.src =
-        "https://cdn-widget-93058szo2-aileenvls-projects.vercel.app/widget.js";
+      script.src = "./dist/orama-widget.umd.js"; // Testing locally for now
 
       script.onload = function () {
         const loadTime = Math.round(performance.now() - startTime);
